@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://yfxhflli44kl"]
-
-[node name="MainGame" type="Node2D" unique_id=403211404]
-
-[node name="Systems" type="Node" parent="." unique_id=387985180]
-
-[node name="LoadedScene" type="Node" parent="." unique_id=1165864133]

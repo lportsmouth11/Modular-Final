@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://yfxhflli44kl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dy066"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="MainMenu" type="Control" unique_id=1790893351]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1879871942]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=229345416]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy066")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer" unique_id=781236984]
+layout_mode = 2
+
+[node name="MainVboxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer" unique_id=350438376]
+layout_mode = 2
+theme_override_constants/separation = 80
+alignment = 1
+
+[node name="TitleContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer" unique_id=1018382389]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/TitleContainer" unique_id=1133486620]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Space Invaders
+(Incremental Edition)"
+horizontal_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/TitleContainer" unique_id=233225466]
+custom_minimum_size = Vector2(500, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 50
+bbcode_enabled = true
+text = "[color=green]Space Invaders[/color]
+[color=gold](Incremental Edition)[/color]"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer" unique_id=1517035802]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="PlayButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/ButtonsContainer" unique_id=2097186830]
+custom_maximum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 30
+text = "Play Game"
+
+[node name="QuitButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/ButtonsContainer" unique_id=2111597270]
+custom_maximum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 30
+text = "Quit"
