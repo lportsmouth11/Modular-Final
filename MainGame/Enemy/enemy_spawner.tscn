@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dgmcpfsq0ebae"]
+
+[ext_resource type="Script" uid="uid://cgt60yps5cm4i" path="res://MainGame/Enemy/EnemySpawner.cs" id="1_rfmcr"]
+[ext_resource type="PackedScene" uid="uid://lnpajju7y0tp" path="res://MainGame/Enemy/enemy.tscn" id="2_d2763"]
+
+[node name="EnemySpawner" type="Node2D" unique_id=253009719]
+script = ExtResource("1_rfmcr")
+EnemyScene = ExtResource("2_d2763")

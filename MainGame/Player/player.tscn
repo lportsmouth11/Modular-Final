@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bb35nf2noyqf"]
+
+[ext_resource type="Script" uid="uid://h6w0wjgc0uc1" path="res://MainGame/Player/Player.cs" id="1_kknt0"]
+[ext_resource type="PackedScene" uid="uid://bmp5b0qvume0o" path="res://MainGame/Bullet/bullet.tscn" id="2_wjel1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dy066"]
+size = Vector2(30, 40)
+
+[node name="Player" type="CharacterBody2D" unique_id=1074735933]
+collision_mask = 0
+script = ExtResource("1_kknt0")
+BulletScene = ExtResource("2_wjel1")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=2054789938]
+polygon = PackedVector2Array(0, -25, 15, 10, 8, 15, -8, 15, -15, 10)
+uv = PackedVector2Array(-608.01575, 39.87906, 92.295166, 42.237, 89.03052, -140.5075, -108.43945, -144.30502, -108.43945, -322.78754, -241.35205, -322.78754, -245.14941, -470.89005, -359.07446, -474.68756, -362.87207, -330.38254, -484.39185, -330.38254, -480.59448, -174.68503, -632.4944, -186.07751)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=895272240]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_dy066")

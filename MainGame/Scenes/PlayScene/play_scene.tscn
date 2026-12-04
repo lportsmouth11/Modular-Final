@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cuwcich6x4fwg"]
+
+[ext_resource type="PackedScene" uid="uid://bb35nf2noyqf" path="res://MainGame/Player/player.tscn" id="1_kq8xt"]
+[ext_resource type="PackedScene" uid="uid://dgmcpfsq0ebae" path="res://MainGame/Enemy/enemy_spawner.tscn" id="2_f4ns7"]
+
+[node name="PlayScene" type="Node2D" unique_id=1177377576]
+
+[node name="World" type="Node2D" parent="." unique_id=984269353]
+
+[node name="Player" parent="World" unique_id=1074735933 instance=ExtResource("1_kq8xt")]
+position = Vector2(590, 556)
+
+[node name="EnemySpawner" parent="World" unique_id=253009719 instance=ExtResource("2_f4ns7")]
+position = Vector2(306, 94)
+
+[node name="Systems" type="Node" parent="." unique_id=297591672]
+
+[node name="GameManager" type="Node" parent="Systems" unique_id=2030091908]
+
+[node name="UpgradeManager" type="Node" parent="Systems" unique_id=1211290509]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=554714963]
