@@ -1,7 +1,0 @@
-[gd_resource type="Resource" script_class="VoidEventHandler" format=3 uid="uid://bmbw8x7x5ooi"]
-
-[ext_resource type="Script" uid="uid://clpl1u3ep8f7p" path="res://MainGame/Scripts/Events/VoidEventHandler.cs" id="1_j7unp"]
-
-[resource]
-script = ExtResource("1_j7unp")
-metadata/_custom_type_script = "uid://clpl1u3ep8f7p"
