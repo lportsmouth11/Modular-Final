@@ -4,14 +4,21 @@ using System.Text.RegularExpressions;
 
 public partial class Enemy : Area2D
 {
+    [Export] public PackedScene EnemyBullet;
     [Export] int Health = 3;
     [Export] int CurrencyReward = 10;
     [Export] int ScoreReward = 100;
+    public event Action<Enemy> Died;
 
-    public event Action Died;
+    private bool IsDead = false;
 
     public void TakeDamage(int damage)
     {
+        if (IsDead)
+        {
+            return;
+        }
+
         Health -= damage;
         ChangeColour();
 
@@ -21,12 +28,28 @@ public partial class Enemy : Area2D
         }
     }
 
+    public void Shoot()
+    {
+        EnemyBullet bullet = EnemyBullet.Instantiate<EnemyBullet>();
+
+        GetTree().CurrentScene.AddChild(bullet);
+
+        bullet.GlobalPosition = GlobalPosition;
+    }
+
     private void Die()
     {
+        if (IsDead)
+        {
+            return;
+        }
+
+        IsDead = true;
+
         GameEvents.OnEnemyDestroyed(CurrencyReward, ScoreReward);
         ChangeColour();
 
-        Died?.Invoke();
+        Died?.Invoke(this);
 
         QueueFree();
     }

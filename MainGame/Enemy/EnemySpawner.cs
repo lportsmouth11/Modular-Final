@@ -4,6 +4,7 @@ using System;
 public partial class EnemySpawner : Node2D
 {
     [Export] public PackedScene EnemyScene;
+    private Godot.Collections.Array<Enemy> enemies = new();
 
     [Export] public int Rows = 3;
     [Export] public int Columns = 6;
@@ -14,6 +15,9 @@ public partial class EnemySpawner : Node2D
     [Export] public float MoveSpeed = 50f;
     [Export] public float MoveDistance = 300f;
     [Export] public float DropDistance = 20f;
+
+    [Export] public float ShootInterval = 1.5f;
+    private Timer ShootTimer;
 
     private Vector2 StartingPosition;
     private int direction = 1;
@@ -44,6 +48,13 @@ public partial class EnemySpawner : Node2D
     public override void _Ready()
     {
         StartingPosition = Position;
+
+        ShootTimer = new Timer();
+        ShootTimer.WaitTime = ShootInterval;
+        ShootTimer.Timeout += OnShootTimerTimeout;
+        AddChild(ShootTimer);
+        ShootTimer.Start();
+
         SpawnWave();
     }
 
@@ -52,6 +63,7 @@ public partial class EnemySpawner : Node2D
         Position = StartingPosition;
         direction = 1;
         distanceMoved = 0f;
+        enemies.Clear();
 
         GD.Print($"Starting wave {currentWave}");
 
@@ -69,14 +81,30 @@ public partial class EnemySpawner : Node2D
 
                 enemy.Died += OnEnemyDied;
 
+                enemies.Add(enemy);
+
                 enemiesAlive++;
             }
         }
     }
 
-    private void OnEnemyDied()
+    private void OnShootTimerTimeout()
+    {
+        if (enemies.Count == 0)
+        {
+            return;
+        }
+
+        int RandomIndex = GD.RandRange(0, enemies.Count - 1);
+
+        enemies[RandomIndex].Shoot();
+    }
+
+    private void OnEnemyDied(Enemy enemy)
     {
         enemiesAlive--;
+
+        enemies.Remove(enemy);
 
         GD.Print($"Enemies remaining: {enemiesAlive}");
 

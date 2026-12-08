@@ -3,7 +3,7 @@ using System;
 
 public partial class Bullet : Area2D
 {
-    [Export] public float Speed= 500f;
+    [Export] public float Speed = 500f;
     [Export] public int Damage = 1;
 
     public override void _Ready()

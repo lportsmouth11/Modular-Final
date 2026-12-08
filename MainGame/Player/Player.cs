@@ -4,6 +4,7 @@ using System;
 public partial class Player : CharacterBody2D
 {
     [Export] public float MoveSpeed = 300f;
+    [Export] public int CurrentHealth = 5;
     private float MovementDirection;
     [Export] PackedScene BulletScene;
 
@@ -13,6 +14,15 @@ public partial class Player : CharacterBody2D
 
         inputReader.MoveInput += OnMoveInput;
         inputReader.PlayerShoot += OnShoot;
+    }
+
+    public void TakeDamage(int damage)
+    {
+        if (CurrentHealth != 0)
+        {
+            CurrentHealth -= damage;
+            GD.Print(CurrentHealth);
+        }
     }
 
     private void OnMoveInput(float direction)

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://lnpajju7y0tp"]
 
 [ext_resource type="Script" uid="uid://c1wjcv3wkepbv" path="res://MainGame/Enemy/Enemy.cs" id="1_0fl00"]
+[ext_resource type="PackedScene" uid="uid://jryjg6halwwl" path="res://MainGame/Enemy/enemy_bullet.tscn" id="2_n51je"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t3ict"]
 size = Vector2(15, 5.0000005)
@@ -9,8 +10,9 @@ size = Vector2(15, 5.0000005)
 rotation = 3.1415927
 scale = Vector2(5, 5)
 collision_layer = 2
-collision_mask = 0
+collision_mask = 4
 script = ExtResource("1_0fl00")
+EnemyBullet = ExtResource("2_n51je")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1250360740]
 color = Color(0.22768414, 0.6013466, 0.31268194, 1)
