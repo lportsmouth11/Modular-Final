@@ -14,6 +14,10 @@ public partial class GameOver : Control
 
         ScoreLabel.Text = $"Score: {runData.FinalScore}";
         CashLabel.Text = $"Cash earned: {runData.FinalCash}";
+        if (runData.CheckHighScore())
+        {
+            ScoreLabel.Text = $"Score: {runData.FinalScore} High Score!";
+        }
     }
 
     private void OnShopButtonPressed()

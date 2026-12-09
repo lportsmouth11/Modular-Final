@@ -5,8 +5,6 @@ public partial class GameManager : Node
 {
     [Export] public int CurrentScore {get; private set;} = 0;
     [Export] public int CurrentMoney {get; private set;} = 0;
-
-    private bool GameOver = false;
     private GameManager gameManager;
 
     public override void _Ready()
@@ -35,13 +33,6 @@ public partial class GameManager : Node
 
     private void EndRun()
     {
-        if (GameOver)
-        {
-            return;
-        }
-
-        GameOver = true;
-
         GetTree().ChangeSceneToFile("res://MainGame/Scenes/GameOver/game_over.tscn");
     }
 

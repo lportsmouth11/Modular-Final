@@ -6,14 +6,29 @@ public partial class RunData : Node
     public int FinalScore {get; set;}
     public int FinalCash {get; set;}
     public int Cash = 0;
+    SaveManager saveManager;
+    SaveData Data;
     public override void _Ready()
     {
+        saveManager = GetNode<SaveManager>("/root/SaveManager");
         GameEvents.EnemyDestroyed += OnEnemyDestroyed;
     }
 
     public override void _ExitTree()
     {
         GameEvents.EnemyDestroyed -= OnEnemyDestroyed;
+    }
+
+    public bool CheckHighScore()
+    {
+        if (FinalScore > saveManager.Data.HighScore)
+        {
+            saveManager.Data.HighScore = FinalScore;
+            saveManager.SaveGame();
+            return true;
+        }
+
+        return false;
     }
 
     public void AddCash(int amount)
@@ -32,6 +47,7 @@ public partial class RunData : Node
     {
         FinalScore += score;
         FinalCash += currency;
+        Cash += currency;
     }
 
 
