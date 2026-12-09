@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 InputReader="*uid://8m4nh0ymn44a"
+GameManager="*uid://bfyn8b53ml4la"
+RunData="*uid://cbebg5nmm1u6t"
 
 [display]
 

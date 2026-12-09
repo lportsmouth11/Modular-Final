@@ -5,6 +5,7 @@ public partial class Player : CharacterBody2D
 {
     [Export] public float MoveSpeed = 300f;
     [Export] public int CurrentHealth = 5;
+
     private float MovementDirection;
     [Export] PackedScene BulletScene;
 
@@ -18,10 +19,14 @@ public partial class Player : CharacterBody2D
 
     public void TakeDamage(int damage)
     {
-        if (CurrentHealth != 0)
+        if (CurrentHealth > 0)
         {
             CurrentHealth -= damage;
-            GD.Print(CurrentHealth);
+        }
+
+        if (CurrentHealth <= 0)
+        {
+            GameEvents.OnPlayerDied();
         }
     }
 

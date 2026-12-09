@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://bxt21alb3gnud"]
+
+[ext_resource type="Script" uid="uid://bop6813jiwiea" path="res://MainGame/Scenes/Shop/Shop.cs" id="1_d2j6e"]
+
+[node name="Shop" type="Control" unique_id=1517651234 node_paths=PackedStringArray("CashLabel", "CashUpgradeButton", "ScoreUpgradeButton", "IncreaseDamageButton", "MainMenu", "NewRun")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d2j6e")
+CashLabel = NodePath("MarginContainer/VBoxContainer/VBoxContainer/Cash")
+CashUpgradeButton = NodePath("MarginContainer/VBoxContainer/VBoxContainer2/CashGain")
+ScoreUpgradeButton = NodePath("MarginContainer/VBoxContainer/VBoxContainer2/ScoreGain")
+IncreaseDamageButton = NodePath("MarginContainer/VBoxContainer/VBoxContainer2/BulletDamage")
+MainMenu = NodePath("MainMenu")
+NewRun = NodePath("NewRun")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=469171493]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1925078958]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1911087565]
+layout_mode = 2
+theme_override_constants/separation = 200
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=738653966]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1745334867]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Welcome To The Shop!"
+horizontal_alignment = 1
+
+[node name="Cash" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=344408175]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31866658, 1, 0.26999998, 1)
+theme_override_font_sizes/font_size = 30
+text = "$"
+horizontal_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=112724491]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="ScoreGain" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=514323601]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 25
+text = "Increase Score Gain"
+
+[node name="CashGain" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=816062238]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 25
+text = "Increase Cash Gain"
+
+[node name="BulletDamage" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=2106051329]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 25
+text = "Increase Bullet Damage"
+
+[node name="MainMenu" type="Button" parent="." unique_id=373943099]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+offset_right = 8.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 25
+text = "Main Menu"
+
+[node name="NewRun" type="Button" parent="." unique_id=1623307007]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -144.0
+offset_top = -43.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 25
+text = "Start a new run"
