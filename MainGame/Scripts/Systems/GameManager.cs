@@ -5,10 +5,13 @@ public partial class GameManager : Node
 {
     [Export] public int CurrentScore {get; private set;} = 0;
     [Export] public int CurrentMoney {get; private set;} = 0;
+    private bool HasEnded = false;
     private GameManager gameManager;
+    SaveManager saveManager;
 
     public override void _Ready()
     {
+        saveManager = GetNode<SaveManager>("/root/SaveManager");
         GameEvents.EnemyDestroyed += OnEnemyDestroyed;
         GameEvents.PlayerDied += EndRun;
     }
@@ -21,6 +24,8 @@ public partial class GameManager : Node
 
     private void OnEnemyDestroyed(int currency, int score)
     {
+        currency = currency * (int)(saveManager.Data.CashMultiplier);
+        score = score * (int)(saveManager.Data.ScoreMultiplier);
         CurrentScore += score;
         CurrentMoney += currency;
 
@@ -33,7 +38,15 @@ public partial class GameManager : Node
 
     private void EndRun()
     {
-        GetTree().ChangeSceneToFile("res://MainGame/Scenes/GameOver/game_over.tscn");
+        if (HasEnded)
+            return;
+
+        HasEnded = true;
+
+        GetTree().CallDeferred(
+            SceneTree.MethodName.ChangeSceneToFile,
+            "res://MainGame/Scenes/GameOver/game_over.tscn"
+        );
     }
 
 

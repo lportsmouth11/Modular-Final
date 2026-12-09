@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bop6813jiwiea" path="res://MainGame/Scenes/Shop/Shop.cs" id="1_d2j6e"]
 
-[node name="Shop" type="Control" unique_id=1517651234 node_paths=PackedStringArray("CashLabel", "CashUpgradeButton", "ScoreUpgradeButton", "IncreaseDamageButton", "MainMenu", "NewRun")]
+[node name="Shop" type="Control" unique_id=1517651234 node_paths=PackedStringArray("CashLabel", "CashUpgradeButton", "ScoreUpgradeButton", "MainMenu", "NewRun")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +13,6 @@ script = ExtResource("1_d2j6e")
 CashLabel = NodePath("MarginContainer/VBoxContainer/VBoxContainer/Cash")
 CashUpgradeButton = NodePath("MarginContainer/VBoxContainer/VBoxContainer2/CashGain")
 ScoreUpgradeButton = NodePath("MarginContainer/VBoxContainer/VBoxContainer2/ScoreGain")
-IncreaseDamageButton = NodePath("MarginContainer/VBoxContainer/VBoxContainer2/BulletDamage")
 MainMenu = NodePath("MainMenu")
 NewRun = NodePath("NewRun")
 
@@ -74,12 +73,6 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 25
 text = "Increase Cash Gain"
-
-[node name="BulletDamage" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=2106051329]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 25
-text = "Increase Bullet Damage"
 
 [node name="MainMenu" type="Button" parent="." unique_id=373943099]
 layout_mode = 1

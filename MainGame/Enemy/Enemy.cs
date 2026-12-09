@@ -14,6 +14,8 @@ public partial class Enemy : Area2D
 
     public void TakeDamage(int damage)
     {
+        GD.Print("Enemy took damage: ", damage);
+
         if (IsDead)
         {
             return;
@@ -39,6 +41,7 @@ public partial class Enemy : Area2D
 
     private void Die()
     {
+        GD.Print("Enemy died!");
         if (IsDead)
         {
             return;

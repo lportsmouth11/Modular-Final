@@ -12,15 +12,19 @@ public partial class Ui : CanvasLayer
         GameEvents.ScoreChanged += UpdateScore;
     }
 
+    public override void _ExitTree()
+    {
+        GameEvents.CurrencyChanged -= UpdateCurrency;
+        GameEvents.ScoreChanged -= UpdateScore;
+    }
+
     private void UpdateCurrency(int currency)
     {
-        GD.Print("UI received currency: " + currency);
         CashLabel.Text = "Currency: " + currency;
     }
 
     private void UpdateScore(int score)
     {
-        GD.Print("UI received score: " + score);
         ScoreLabel.Text = "Score: " + score;
     }
 }

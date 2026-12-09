@@ -42,6 +42,16 @@ public partial class RunData : Node
         GameEvents.OnCurrencyChanged(Cash);
     }
 
+    public bool AttemptTransaction(int cost)
+    {
+        if (Cash >= cost)
+        {
+            return true;
+        }
+        
+        return false;
+    }
+
 
     private void OnEnemyDestroyed(int currency, int score)
     {
