@@ -13,6 +13,12 @@ public partial class SaveManager : Node
         LoadGame();
     }
 
+    public override void _ExitTree()
+    {
+        SaveGame();
+    }
+
+
     public void SaveGame()
     {
         string json = JsonSerializer.Serialize(Data, new JsonSerializerOptions{WriteIndented = true});

@@ -20,7 +20,7 @@ public partial class Ui : CanvasLayer
 
     private void UpdateCurrency(int currency)
     {
-        CashLabel.Text = "Currency: " + currency;
+        CashLabel.Text = "$" + currency;
     }
 
     private void UpdateScore(int score)

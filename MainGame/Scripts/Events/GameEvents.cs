@@ -7,6 +7,7 @@ public static class GameEvents
     public static event Action<int> CurrencyChanged;
     public static event Action<int> ScoreChanged;
     public static event Action PlayerDied;
+    public static event Action<int, int, int> UpdateUI;
 
     public static void OnEnemyDestroyed(int currency, int score)
     {
@@ -26,5 +27,10 @@ public static class GameEvents
     public static void OnPlayerDied()
     {
         PlayerDied?.Invoke();
+    }
+
+    public static void OnUpdateUI(int _number1, int _number2, int _number3)
+    {
+        UpdateUI?.Invoke(_number1, _number2, _number3);
     }
 }

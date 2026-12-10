@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://chrfmereixjrj" path="res://MainGame/Enemy/EnemyBullet.cs" id="1_jeu11"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dy066"]
-size = Vector2(5, 5)
+size = Vector2(7, 7)
 
 [node name="EnemyBullet" type="Area2D" unique_id=1576535011]
 collision_layer = 8
@@ -12,8 +12,8 @@ MoveSpeed = 500.0
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1818311859]
 color = Color(1, 0, 0, 1)
-polygon = PackedVector2Array(0, 0, 5, 0, 5, -5, 0, -5)
+polygon = PackedVector2Array(0, 0, 7, 0, 7, -7, 0, -7)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1765403912]
-position = Vector2(2.5, -2.5)
+position = Vector2(3.5, -3.5)
 shape = SubResource("RectangleShape2D_dy066")

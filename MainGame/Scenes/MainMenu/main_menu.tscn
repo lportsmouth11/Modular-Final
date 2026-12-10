@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://yfxhflli44kl"]
 
 [ext_resource type="Script" uid="uid://7pb7wpq1mpka" path="res://MainGame/Scenes/MainMenu/MainMenu.cs" id="1_xnbgh"]
+[ext_resource type="Texture2D" uid="uid://gciw3ky8n5s0" path="res://MainGame/Assets/Background/Space Background.png" id="2_ivvpt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dy066"]
+bg_color = Color(0, 0, 0, 0.36862746)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ocdjo"]
 bg_color = Color(0, 0, 0, 1)
 
 [node name="MainMenu" type="Control" unique_id=1790893351 node_paths=PackedStringArray("PlayButton", "QuitButton")]
@@ -15,6 +19,15 @@ grow_vertical = 2
 script = ExtResource("1_xnbgh")
 PlayButton = NodePath("MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/ButtonsContainer/PlayButton")
 QuitButton = NodePath("MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/ButtonsContainer/QuitButton")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=152876698]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ivvpt")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1879871942]
 layout_mode = 1
@@ -36,11 +49,18 @@ layout_mode = 2
 theme_override_constants/separation = 80
 alignment = 1
 
-[node name="TitleContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer" unique_id=1018382389]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer" unique_id=2126754504]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_ocdjo")
+
+[node name="TitleContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/PanelContainer" unique_id=1018382389]
+layout_mode = 2
+size_flags_horizontal = 4
 alignment = 1
 
-[node name="Title" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/TitleContainer" unique_id=1133486620]
+[node name="Title" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/PanelContainer/TitleContainer" unique_id=1133486620]
 visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
@@ -48,12 +68,12 @@ text = "Space Invaders
 (Incremental Edition)"
 horizontal_alignment = 1
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/TitleContainer" unique_id=233225466]
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/PanelContainer/TitleContainer" unique_id=233225466]
 custom_minimum_size = Vector2(500, 200)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/normal_font_size = 35
 bbcode_enabled = true
 text = "[color=green]Space Invaders[/color]
 [color=gold](Incremental Edition)[/color]"

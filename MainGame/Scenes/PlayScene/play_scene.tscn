@@ -1,11 +1,24 @@
 [gd_scene format=3 uid="uid://cuwcich6x4fwg"]
 
 [ext_resource type="PackedScene" uid="uid://bb35nf2noyqf" path="res://MainGame/Player/player.tscn" id="1_kq8xt"]
+[ext_resource type="Texture2D" uid="uid://gciw3ky8n5s0" path="res://MainGame/Assets/Background/Space Background.png" id="1_tlim0"]
 [ext_resource type="PackedScene" uid="uid://dgmcpfsq0ebae" path="res://MainGame/Enemy/enemy_spawner.tscn" id="2_f4ns7"]
 [ext_resource type="Script" uid="uid://bfyn8b53ml4la" path="res://MainGame/Scripts/Systems/GameManager.cs" id="3_1hkt2"]
 [ext_resource type="Script" uid="uid://b73s2m5jqxokv" path="res://MainGame/Scripts/Systems/Ui.cs" id="4_mnile"]
 
 [node name="PlayScene" type="Node2D" unique_id=1177377576]
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1472484378]
+layer = -5
+
+[node name="ColorRect" type="TextureRect" parent="Background" unique_id=1670639058]
+custom_minimum_size = Vector2(1152, 648)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_tlim0")
 
 [node name="World" type="Node2D" parent="." unique_id=984269353]
 
@@ -41,11 +54,11 @@ size_flags_vertical = 0
 [node name="CashLabel" type="Label" parent="UI/MarginContainer/HBoxContainer" unique_id=1234257391]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "$:"
+text = "$0"
 horizontal_alignment = 1
 
 [node name="ScoreLabel" type="Label" parent="UI/MarginContainer/HBoxContainer" unique_id=855172022]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Score:"
+text = "Score: 0"
 horizontal_alignment = 1

@@ -7,7 +7,6 @@ public partial class RunData : Node
     public int FinalCash {get; set;}
     public int Cash = 0;
     SaveManager saveManager;
-    SaveData Data;
     public override void _Ready()
     {
         saveManager = GetNode<SaveManager>("/root/SaveManager");
@@ -29,17 +28,6 @@ public partial class RunData : Node
         }
 
         return false;
-    }
-
-    public void AddCash(int amount)
-    {
-        if (amount <= 0)
-        {
-            return;
-        }
-
-        Cash += amount;
-        GameEvents.OnCurrencyChanged(Cash);
     }
 
     public bool AttemptTransaction(int cost)
