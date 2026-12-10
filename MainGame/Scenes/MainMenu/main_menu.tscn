@@ -101,3 +101,11 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 30
 text = "Quit"
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/ButtonsContainer" unique_id=2055423116]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.56078434, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Controls: Use A/D or Left / Right to move
+LEft click or Space to Shoot"
+horizontal_alignment = 1
