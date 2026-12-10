@@ -55,7 +55,7 @@ public partial class EnemySpawner : Node2D
         AddChild(ShootTimer);
         ShootTimer.Start();
 
-        SpawnWave();
+        CallDeferred(MethodName.SpawnWave);
     }
 
     private void SpawnWave()
@@ -64,6 +64,8 @@ public partial class EnemySpawner : Node2D
         direction = 1;
         distanceMoved = 0f;
         enemies.Clear();
+        GameEvents.OnWaveChanged(currentWave);
+        GD.Print(currentWave);
 
         GD.Print($"Starting wave {currentWave}");
 
@@ -106,12 +108,9 @@ public partial class EnemySpawner : Node2D
 
         enemies.Remove(enemy);
 
-        GD.Print($"Enemies remaining: {enemiesAlive}");
-
         if (enemiesAlive <= 0)
         {
-            currentWave++;
-
+            currentWave += 1;
             CallDeferred(nameof(SpawnWave));
         }
     }

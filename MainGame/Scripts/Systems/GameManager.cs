@@ -6,7 +6,6 @@ public partial class GameManager : Node
     [Export] public int CurrentScore {get; private set;} = 0;
     [Export] public int CurrentMoney {get; private set;} = 0;
     private bool HasEnded = false;
-    private GameManager gameManager;
     SaveManager saveManager;
 
     public override void _Ready()
@@ -31,9 +30,6 @@ public partial class GameManager : Node
 
         GameEvents.OnCurrencyChanged(CurrentMoney);
         GameEvents.OnScoreChanged(CurrentScore);
-
-        GD.Print($"Current score: {CurrentScore}");
-        GD.Print($"Current cash: {CurrentMoney}");
     }
 
     private void EndRun()

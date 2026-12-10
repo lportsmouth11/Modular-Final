@@ -6,6 +6,7 @@ public static class GameEvents
     public static event Action<int, int> EnemyDestroyed;
     public static event Action<int> CurrencyChanged;
     public static event Action<int> ScoreChanged;
+    public static event Action<int> WaveChanged;
     public static event Action PlayerDied;
     public static event Action<int, int, int> UpdateUI;
 
@@ -22,6 +23,12 @@ public static class GameEvents
     public static void OnScoreChanged(int score)
     {
         ScoreChanged?.Invoke(score);
+    }
+
+    public static void OnWaveChanged(int wave)
+    {
+        WaveChanged?.Invoke(wave);
+        GD.Print("Event Fired");
     }
 
     public static void OnPlayerDied()

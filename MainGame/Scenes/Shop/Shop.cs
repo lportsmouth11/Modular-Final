@@ -16,7 +16,8 @@ public partial class Shop : Control
     {
         runData = GetNode<RunData>("/root/RunData");
         saveManager = GetNode<SaveManager>("/root/SaveManager");
-        UpdateUI();
+
+        GameEvents.UpdateUI += UpdateUI;
 
         CashUpgradeButton.Pressed += OnCashUpgradePressed;
         ScoreUpgradeButton.Pressed += OnScoreUpgradePressed;
@@ -24,16 +25,22 @@ public partial class Shop : Control
         MainMenu.Pressed += OnMainMenuPressed;
         NewRun.Pressed += OnNewRunPressed;
 
+        GameEvents.OnUpdateUI(runData.Cash, saveManager.Data.CashUpgradeCost, saveManager.Data.ScoreUpgradeCost);
     }
+
+    public override void _ExitTree()
+    {
+        GameEvents.UpdateUI -= UpdateUI;
+    }
+
     
-    private void UpdateUI()
+    private void UpdateUI(int _number1, int _number2, int _number3)
     {
         CashLabel.Text = $"${runData.Cash}";
+        CashUpgradeButton.Text = $"Upgrade Cash Earned - Cost: {_number2}";
+        ScoreUpgradeButton.Text = $"Score Earned - Cost: {_number3}";
 
-        CashUpgradeButton.Text = $"Upgrade Cash Rewards: Cost {saveManager.Data.CashUpgradeCost}";
-        ScoreUpgradeButton.Text = $"Upgrade Score Rewards: Cost {saveManager.Data.ScoreUpgradeCost}";
-
-        if (runData.Cash < saveManager.Data.CashUpgradeCost)
+        if (runData.Cash < _number2)
         {
             CashUpgradeButton.Disabled = true;
         }
@@ -42,7 +49,7 @@ public partial class Shop : Control
             CashUpgradeButton.Disabled = false;
         }
 
-        if (runData.Cash < saveManager.Data.ScoreUpgradeCost)
+        if (runData.Cash < _number3)
         {
             ScoreUpgradeButton.Disabled = true;
         }
@@ -54,13 +61,14 @@ public partial class Shop : Control
 
     private void OnCashUpgradePressed()
     {
-        if (runData.AttemptTransaction((int)saveManager.Data.CashUpgradeCost))
+        if (runData.AttemptTransaction(saveManager.Data.CashUpgradeCost))
         {
             saveManager.Data.CashMultiplier += 2;
-            runData.Cash -= (int)saveManager.Data.CashUpgradeCost;
+            runData.Cash -= saveManager.Data.CashUpgradeCost;
             saveManager.Data.CashUpgradeCost *= 2;
             saveManager.SaveGame();
-            UpdateUI();
+            GameEvents.OnUpdateUI(runData.Cash, saveManager.Data.CashUpgradeCost, saveManager.Data.ScoreUpgradeCost);
+
         }
         else
         {
@@ -70,13 +78,13 @@ public partial class Shop : Control
 
     private void OnScoreUpgradePressed()
     {
-        if (runData.AttemptTransaction((int)saveManager.Data.ScoreUpgradeCost))
+        if (runData.AttemptTransaction(saveManager.Data.ScoreUpgradeCost))
         {
             saveManager.Data.ScoreMultiplier += 2;
-            runData.Cash -= (int)saveManager.Data.ScoreUpgradeCost;
+            runData.Cash -= saveManager.Data.ScoreUpgradeCost;
             saveManager.Data.ScoreUpgradeCost *= 2;
             saveManager.SaveGame();
-            UpdateUI();
+            GameEvents.OnUpdateUI(runData.Cash, saveManager.Data.CashUpgradeCost, saveManager.Data.ScoreUpgradeCost);
         }
         else
         {

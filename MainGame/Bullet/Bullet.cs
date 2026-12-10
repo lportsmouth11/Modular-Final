@@ -23,12 +23,8 @@ public partial class Bullet : Area2D
 
     private void OnAreaEntered(Area2D area)
     {
-        GD.Print("Bullet collided with: ", area.Name);
-
         if (area is Enemy enemy)
         {
-            GD.Print("Enemy detected! Applying damage.");
-
             enemy.TakeDamage(Damage);
             QueueFree();
         }
