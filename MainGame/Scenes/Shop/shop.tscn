@@ -1,6 +1,135 @@
 [gd_scene format=3 uid="uid://bxt21alb3gnud"]
 
 [ext_resource type="Script" uid="uid://bop6813jiwiea" path="res://MainGame/Scenes/Shop/Shop.cs" id="1_d2j6e"]
+[ext_resource type="Script" uid="uid://kua5tjai7ogv" path="res://MainGame/Scripts/Nodes/ButtonEffectsModule.cs" id="2_lnh41"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lnh41"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16gs0"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cqtld"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o8qpr"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtqmt"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dwopf"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f3rup"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ou88a"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cvaob"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_111k4"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1d00d"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sx623"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t0f8i"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pnq65"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mxgrv"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_44wss"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
 
 [node name="Shop" type="Control" unique_id=1517651234 node_paths=PackedStringArray("CashLabel", "CashUpgradeButton", "ScoreUpgradeButton", "MainMenu", "NewRun")]
 layout_mode = 3
@@ -66,13 +195,31 @@ alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_lnh41")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_16gs0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cqtld")
+theme_override_styles/focus = SubResource("StyleBoxFlat_o8qpr")
 text = "Increase Score Gain"
+
+[node name="ButtonEffectsModule" type="Node" parent="MarginContainer/VBoxContainer/VBoxContainer2/ScoreGain" unique_id=1243396554]
+script = ExtResource("2_lnh41")
+TransType = 5
+metadata/_custom_type_script = "uid://kua5tjai7ogv"
 
 [node name="CashGain" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=816062238]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_qtqmt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dwopf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_f3rup")
+theme_override_styles/focus = SubResource("StyleBoxFlat_ou88a")
 text = "Increase Cash Gain"
+
+[node name="ButtonEffectsModule" type="Node" parent="MarginContainer/VBoxContainer/VBoxContainer2/CashGain" unique_id=1603266817]
+script = ExtResource("2_lnh41")
+TransType = 5
+metadata/_custom_type_script = "uid://kua5tjai7ogv"
 
 [node name="MainMenu" type="Button" parent="." unique_id=373943099]
 layout_mode = 1
@@ -83,7 +230,36 @@ offset_top = -8.0
 offset_right = 8.0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_cvaob")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_111k4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1d00d")
+theme_override_styles/focus = SubResource("StyleBoxFlat_sx623")
 text = "Main Menu"
+
+[node name="ButtonEffectsModule" type="Node" parent="MainMenu" unique_id=1817148687]
+script = ExtResource("2_lnh41")
+TransType = 5
+metadata/_custom_type_script = "uid://kua5tjai7ogv"
+
+[node name="MainMenu2" type="Button" parent="." unique_id=2065051194]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+offset_right = 8.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_cvaob")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_111k4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1d00d")
+theme_override_styles/focus = SubResource("StyleBoxFlat_sx623")
+text = "Main Menu"
+
+[node name="ButtonEffectsModule" type="Node" parent="MainMenu2" unique_id=296902269]
+script = ExtResource("2_lnh41")
+TransType = 5
+metadata/_custom_type_script = "uid://kua5tjai7ogv"
 
 [node name="NewRun" type="Button" parent="." unique_id=1623307007]
 layout_mode = 1
@@ -97,4 +273,13 @@ offset_top = -43.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_t0f8i")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pnq65")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mxgrv")
+theme_override_styles/focus = SubResource("StyleBoxFlat_44wss")
 text = "Start a new run"
+
+[node name="ButtonEffectsModule" type="Node" parent="NewRun" unique_id=878199688]
+script = ExtResource("2_lnh41")
+TransType = 5
+metadata/_custom_type_script = "uid://kua5tjai7ogv"

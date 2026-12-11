@@ -1,8 +1,41 @@
 [gd_scene format=3 uid="uid://bb8mr6n0jlps8"]
 
 [ext_resource type="Script" uid="uid://bglx64a0s8dxl" path="res://MainGame/Scenes/GameOver/GameOver.cs" id="1_iu3bt"]
+[ext_resource type="Script" uid="uid://kua5tjai7ogv" path="res://MainGame/Scripts/Nodes/ButtonEffectsModule.cs" id="2_t2pee"]
 
-[node name="GameOver" type="Control" unique_id=711560329 node_paths=PackedStringArray("WaveLabel", "ScoreLabel", "CashLabel", "ShopButton")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t2pee"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6cf7t"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cmhys"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dg1sc"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[node name="GameOver" type="Control" unique_id=711560329 node_paths=PackedStringArray("ScoreLabel", "CashLabel", "ShopButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,7 +43,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_iu3bt")
-WaveLabel = NodePath("MarginContainer/VBoxContainer2/VBoxContainer/Wave")
 ScoreLabel = NodePath("MarginContainer/VBoxContainer2/VBoxContainer/Score")
 CashLabel = NodePath("MarginContainer/VBoxContainer2/VBoxContainer/Cash")
 ShopButton = NodePath("MarginContainer/VBoxContainer2/VBoxContainer/Button")
@@ -74,4 +106,13 @@ text = "Earned Cash:"
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_t2pee")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_6cf7t")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cmhys")
+theme_override_styles/focus = SubResource("StyleBoxFlat_dg1sc")
 text = "Go To Shop"
+
+[node name="ButtonEffectsModule" type="Node" parent="MarginContainer/VBoxContainer2/VBoxContainer/Button" unique_id=1808499308]
+script = ExtResource("2_t2pee")
+TransType = 5
+metadata/_custom_type_script = "uid://kua5tjai7ogv"

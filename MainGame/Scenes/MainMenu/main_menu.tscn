@@ -2,12 +2,53 @@
 
 [ext_resource type="Script" uid="uid://7pb7wpq1mpka" path="res://MainGame/Scenes/MainMenu/MainMenu.cs" id="1_xnbgh"]
 [ext_resource type="Texture2D" uid="uid://gciw3ky8n5s0" path="res://MainGame/Assets/Background/Space Background.png" id="2_ivvpt"]
+[ext_resource type="Script" uid="uid://kua5tjai7ogv" path="res://MainGame/Scripts/Nodes/ButtonEffectsModule.cs" id="3_2r2it"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dy066"]
 bg_color = Color(0, 0, 0, 0.36862746)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ocdjo"]
 bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q673a"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_asuwv"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iyi88"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eavxm"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2r2it"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ygeor"]
 bg_color = Color(0, 0, 0, 1)
@@ -76,10 +117,11 @@ custom_minimum_size = Vector2(500, 200)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_font_sizes/normal_font_size = 35
+theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
 text = "[color=green]Space Invaders[/color]
 [color=gold](Incremental Edition)[/color]"
+fit_content = true
 scroll_active = false
 autowrap_mode = 0
 horizontal_alignment = 1
@@ -90,20 +132,40 @@ layout_mode = 2
 theme_override_constants/separation = 15
 
 [node name="PlayButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/ButtonsContainer" unique_id=2097186830]
+custom_minimum_size = Vector2(150, 0)
 custom_maximum_size = Vector2(200, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_q673a")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_asuwv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_iyi88")
+theme_override_styles/focus = SubResource("StyleBoxFlat_eavxm")
 text = "Play Game"
 
+[node name="ButtonEffectsModule" type="Node" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/ButtonsContainer/PlayButton" unique_id=1107974627]
+script = ExtResource("3_2r2it")
+TransType = 5
+metadata/_custom_type_script = "uid://kua5tjai7ogv"
+
 [node name="QuitButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/ButtonsContainer" unique_id=2111597270]
+custom_minimum_size = Vector2(100, 0)
 custom_maximum_size = Vector2(200, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_2r2it")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2r2it")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2r2it")
+theme_override_styles/focus = SubResource("StyleBoxFlat_2r2it")
 text = "Quit"
+
+[node name="ButtonEffectsModule" type="Node" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/ButtonsContainer/QuitButton" unique_id=120841936]
+script = ExtResource("3_2r2it")
+TransType = 5
+metadata/_custom_type_script = "uid://kua5tjai7ogv"
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/ButtonsContainer" unique_id=35619424]
 layout_mode = 2
