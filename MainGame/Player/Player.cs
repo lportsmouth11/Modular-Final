@@ -32,6 +32,7 @@ public partial class Player : CharacterBody2D
     public async Task TakeDamage(int damage)
     {
         await AnimateDamageTaken();
+        GameEvents.OnPlayerDamaged();
 
         if (CurrentHealth > 0)
         {
@@ -52,6 +53,7 @@ public partial class Player : CharacterBody2D
     private void OnShoot()
     {
         Bullet bullet = BulletScene.Instantiate<Bullet>();
+        GameEvents.OnPlayerShot();
 
         GetTree().CurrentScene.AddChild(bullet);
         bullet.GlobalPosition = GlobalPosition;

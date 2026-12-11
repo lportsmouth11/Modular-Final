@@ -14,6 +14,7 @@ public partial class MainMenu : Control
 
     private void OnPlayPressed()
     {
+        GameEvents.OnButtonClicked();
         GetTree().ChangeSceneToFile(
             "res://MainGame/Scenes/PlayScene/play_scene.tscn"
         );
@@ -21,6 +22,7 @@ public partial class MainMenu : Control
 
     private void OnQuitPressed()
     {
+        GameEvents.OnButtonClicked();
         GetTree().Quit();
     }
 

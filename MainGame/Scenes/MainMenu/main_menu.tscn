@@ -9,6 +9,9 @@ bg_color = Color(0, 0, 0, 0.36862746)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ocdjo"]
 bg_color = Color(0, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ygeor"]
+bg_color = Color(0, 0, 0, 1)
+
 [node name="MainMenu" type="Control" unique_id=1790893351 node_paths=PackedStringArray("PlayButton", "QuitButton")]
 layout_mode = 3
 anchors_preset = 15
@@ -102,7 +105,12 @@ size_flags_vertical = 4
 theme_override_font_sizes/font_size = 30
 text = "Quit"
 
-[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/ButtonsContainer" unique_id=2055423116]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/ButtonsContainer" unique_id=35619424]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_ygeor")
+
+[node name="Controls" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/MainVboxContainer/ButtonsContainer/PanelContainer" unique_id=2055423116]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.56078434, 1, 1)
 theme_override_font_sizes/font_size = 20

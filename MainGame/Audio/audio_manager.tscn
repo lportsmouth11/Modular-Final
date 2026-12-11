@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://nq57a0fkia6l"]
+
+[ext_resource type="Script" uid="uid://dsm1rm5vjmd1s" path="res://MainGame/Audio/AudioManager.cs" id="1_my1jw"]
+[ext_resource type="AudioStream" uid="uid://cipb1byvyhuqj" path="res://MainGame/Audio/Sound Effects/Boom.wav" id="2_knkfd"]
+[ext_resource type="AudioStream" uid="uid://bsipr4pbiohsn" path="res://MainGame/Audio/Sound Effects/Shoot.wav" id="2_ou8u1"]
+[ext_resource type="AudioStream" uid="uid://c8o5jdpeuadym" path="res://MainGame/Audio/Sound Effects/Hit.wav" id="3_r1t2c"]
+[ext_resource type="AudioStream" uid="uid://pna5llxdlggf" path="res://MainGame/Audio/Sound Effects/Click.wav" id="5_46kue"]
+
+[node name="AudioManager" type="Node" unique_id=557565888 node_paths=PackedStringArray("EnemyDestroyedSound", "PlayerShotSound", "PlayerDamagedSound", "ClickSound")]
+script = ExtResource("1_my1jw")
+EnemyDestroyedSound = NodePath("EnemyDestroyedSound")
+PlayerShotSound = NodePath("PlayerShotSound")
+PlayerDamagedSound = NodePath("PlayerDamagedSound")
+ClickSound = NodePath("ClickSound")
+
+[node name="EnemyDestroyedSound" type="AudioStreamPlayer" parent="." unique_id=695637015]
+stream = ExtResource("2_knkfd")
+volume_db = -3.0
+
+[node name="PlayerShotSound" type="AudioStreamPlayer" parent="." unique_id=685151032]
+stream = ExtResource("2_ou8u1")
+volume_db = -3.0
+
+[node name="PlayerDamagedSound" type="AudioStreamPlayer" parent="." unique_id=1265531801]
+stream = ExtResource("3_r1t2c")
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=72596697]
+stream = ExtResource("5_46kue")
+volume_db = -3.0

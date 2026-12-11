@@ -8,6 +8,9 @@ public static class GameEvents
     public static event Action<int> ScoreChanged;
     public static event Action<int> WaveChanged;
     public static event Action PlayerDied;
+    public static event Action PlayerShot;
+    public static event Action PlayerDamaged;
+    public static event Action ButtonClicked;
     public static event Action<int, int, int> UpdateUI;
 
     public static void OnEnemyDestroyed(int currency, int score)
@@ -34,6 +37,21 @@ public static class GameEvents
     public static void OnPlayerDied()
     {
         PlayerDied?.Invoke();
+    }
+
+    public static void OnPlayerShot()
+    {
+        PlayerShot?.Invoke();
+    }
+
+    public static void OnPlayerDamaged()
+    {
+        PlayerDamaged?.Invoke();
+    }
+
+    public static void OnButtonClicked()
+    {
+        ButtonClicked?.Invoke();
     }
 
     public static void OnUpdateUI(int _number1, int _number2, int _number3)

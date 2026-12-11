@@ -61,6 +61,7 @@ public partial class Shop : Control
 
     private void OnCashUpgradePressed()
     {
+        GameEvents.OnButtonClicked();
         if (runData.AttemptTransaction(saveManager.Data.CashUpgradeCost))
         {
             saveManager.Data.CashMultiplier += 2;
@@ -78,6 +79,7 @@ public partial class Shop : Control
 
     private void OnScoreUpgradePressed()
     {
+        GameEvents.OnButtonClicked();
         if (runData.AttemptTransaction(saveManager.Data.ScoreUpgradeCost))
         {
             saveManager.Data.ScoreMultiplier += 2;
@@ -94,12 +96,14 @@ public partial class Shop : Control
 
     private void OnMainMenuPressed()
     {
+        GameEvents.OnButtonClicked();
         GetTree().ChangeSceneToFile("res://MainGame/Scenes/MainMenu/main_menu.tscn");
         runData.ResetRun();
     }
 
     private void OnNewRunPressed()
     {
+        GameEvents.OnButtonClicked();
         GetTree().ChangeSceneToFile("res://MainGame/Scenes/PlayScene/play_scene.tscn");
         runData.ResetRun();
     }

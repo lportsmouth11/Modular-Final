@@ -21,6 +21,7 @@ InputReader="*uid://8m4nh0ymn44a"
 GameManager="*uid://bfyn8b53ml4la"
 RunData="*uid://cbebg5nmm1u6t"
 SaveManager="*uid://c8i2k0bf858k0"
+AudioManager="*uid://nq57a0fkia6l"
 
 [display]
 

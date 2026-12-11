@@ -45,6 +45,7 @@ public partial class GameOver : Control
 
     private void OnShopButtonPressed()
     {
+        GameEvents.OnButtonClicked();
         GetTree().ChangeSceneToFile("res://MainGame/Scenes/Shop/shop.tscn");
     }
 
