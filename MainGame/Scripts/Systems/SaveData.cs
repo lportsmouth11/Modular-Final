@@ -11,4 +11,16 @@ public class SaveData
     public float CashMultiplier {get; set;} = 1.0f;
     public int ScoreUpgradeCost {get; set;} = 10;
     public int CashUpgradeCost {get; set;} = 10;
+
+    public void ResetValues()
+    {
+        HighScore = 0;
+        HighestWave = 1;
+        TotalEnemiesDefeated = 0;
+        TotalCashEarned = 0;
+        ScoreMultiplier = 1.0f;
+        CashMultiplier = 1.0f;
+        ScoreUpgradeCost = 10;
+        CashUpgradeCost = 10;
+    }
 }

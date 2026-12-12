@@ -31,6 +31,8 @@ public partial class GameOver : Control
         CashLabel.Text = $"Cash earned: {_number2}";
         WaveLabel.Text = $"Wave you died on: {_number3}";
 
+        GD.Print($"GameOver wave number: {_number3}");
+
         if (runData.CheckHighScore())
         {
             ScoreLabel.Text = $"Score: {_number1} - High Score!";

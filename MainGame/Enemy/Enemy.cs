@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 public partial class Enemy : Area2D
 {
     [Export] public PackedScene EnemyBullet;
-    [Export] int Health = 3;
+    [Export] public int Health = 3;
     [Export] int CurrencyReward = 10;
     [Export] int ScoreReward = 100;
     public event Action<Enemy> Died;
@@ -34,7 +34,8 @@ public partial class Enemy : Area2D
 
         GetTree().CurrentScene.AddChild(bullet);
 
-        bullet.GlobalPosition = GlobalPosition;
+        bullet.GlobalPosition = GlobalPosition - new Vector2(15, 5);
+        bullet.GlobalRotation = 180;
     }
 
     private void Die()

@@ -21,11 +21,11 @@ public partial class EnemyBullet : Area2D
         }
     }
 
-    private void OnBodyEntered(Node2D body)
+    private async void OnBodyEntered(Node2D body)
     {
         if (body is Player player)
         {
-            player.TakeDamage(Damage);
+            await player.TakeDamage(Damage);
             GD.Print($"Collided with: {body}");
             QueueFree();
         }

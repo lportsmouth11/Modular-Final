@@ -25,6 +25,10 @@ public partial class GameManager : Node
     {
         currency = currency * (int)(saveManager.Data.CashMultiplier);
         score = score * (int)(saveManager.Data.ScoreMultiplier);
+
+        saveManager.Data.TotalEnemiesDefeated += 1;
+        saveManager.Data.TotalCashEarned += currency;
+
         CurrentScore += score;
         CurrentMoney += currency;
 

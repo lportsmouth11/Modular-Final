@@ -218,6 +218,7 @@ text = "Increase Cash Gain"
 
 [node name="ButtonEffectsModule" type="Node" parent="MarginContainer/VBoxContainer/VBoxContainer2/CashGain" unique_id=1603266817]
 script = ExtResource("2_lnh41")
+EaseType = 2
 TransType = 5
 metadata/_custom_type_script = "uid://kua5tjai7ogv"
 
@@ -238,6 +239,7 @@ text = "Main Menu"
 
 [node name="ButtonEffectsModule" type="Node" parent="MainMenu" unique_id=1817148687]
 script = ExtResource("2_lnh41")
+EaseType = 2
 TransType = 5
 metadata/_custom_type_script = "uid://kua5tjai7ogv"
 
@@ -261,5 +263,6 @@ text = "Start a new run"
 
 [node name="ButtonEffectsModule" type="Node" parent="NewRun" unique_id=878199688]
 script = ExtResource("2_lnh41")
+EaseType = 2
 TransType = 5
 metadata/_custom_type_script = "uid://kua5tjai7ogv"

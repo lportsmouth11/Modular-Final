@@ -33,8 +33,6 @@ position = Vector2(306, 94)
 [node name="GameManager" type="Node" parent="Systems" unique_id=2030091908]
 script = ExtResource("3_1hkt2")
 
-[node name="UpgradeManager" type="Node" parent="Systems" unique_id=1211290509]
-
 [node name="UI" type="CanvasLayer" parent="." unique_id=554714963 node_paths=PackedStringArray("CashLabel", "ScoreLabel", "WaveLabel")]
 script = ExtResource("4_mnile")
 CashLabel = NodePath("MarginContainer/HBoxContainer/CashLabel")

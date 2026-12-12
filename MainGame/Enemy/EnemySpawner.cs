@@ -12,7 +12,10 @@ public partial class EnemySpawner : Node2D
     [Export] public float HorizontalSpacing = 100f;
     [Export] public float VerticalSpacing = 75f;
 
-    [Export] public float MoveSpeed = 50f;
+    [Export] public float StartingMoveSpeed = 50f;
+    [Export] public float SpeedIncrease = 2f;
+    private float CurrentMoveSpeed;
+
     [Export] public float MoveDistance = 300f;
     [Export] public float DropDistance = 20f;
 
@@ -28,7 +31,7 @@ public partial class EnemySpawner : Node2D
 
     public override void _Process(double delta)
     {
-        float movement = MoveSpeed * (float)delta * direction;
+        float movement = CurrentMoveSpeed * (float)delta * direction;
 
         Position += new Vector2(movement, 0);
 
@@ -60,14 +63,15 @@ public partial class EnemySpawner : Node2D
 
     private void SpawnWave()
     {
+        CurrentMoveSpeed = StartingMoveSpeed + ((currentWave - 1) * SpeedIncrease);
+        GD.Print(CurrentMoveSpeed);
+
         Position = StartingPosition;
         direction = 1;
         distanceMoved = 0f;
         enemies.Clear();
-        GameEvents.OnWaveChanged(currentWave);
-        GD.Print(currentWave);
 
-        GD.Print($"Starting wave {currentWave}");
+        GameEvents.OnWaveChanged(currentWave);
 
         enemiesAlive = 0;
 

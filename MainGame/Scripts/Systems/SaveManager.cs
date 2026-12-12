@@ -11,11 +11,14 @@ public partial class SaveManager : Node
     public override void _Ready()
     {
         LoadGame();
+
+        GameEvents.ResetData += ResetData;
     }
 
     public override void _ExitTree()
     {
         SaveGame();
+        GameEvents.ResetData -= ResetData;
     }
 
 
@@ -57,6 +60,17 @@ public partial class SaveManager : Node
             ?? new SaveData();
         
         GD.Print("Save data loaded succesfully!");
+    }
+
+    public void ResetData()
+    {
+        if (FileAccess.FileExists(SavePath))
+        {
+            Data.ResetValues();
+            GetTree().ReloadCurrentScene();
+            GD.Print("Data reset!");
+            GD.Print(Data.HighScore);
+        }
     }
 
 }

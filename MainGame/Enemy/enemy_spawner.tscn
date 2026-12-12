@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cgt60yps5cm4i" path="res://MainGame/Enemy/EnemySpawner.cs" id="1_rfmcr"]
 [ext_resource type="PackedScene" uid="uid://lnpajju7y0tp" path="res://MainGame/Enemy/enemy.tscn" id="2_d2763"]
-[ext_resource type="PackedScene" uid="uid://jryjg6halwwl" path="res://MainGame/Enemy/enemy_bullet.tscn" id="3_ab0wu"]
 
 [node name="EnemySpawner" type="Node2D" unique_id=253009719]
 script = ExtResource("1_rfmcr")
 EnemyScene = ExtResource("2_d2763")
-EnemyBullet = ExtResource("3_ab0wu")
+HorizontalSpacing = 115.0
+VerticalSpacing = 90.0

@@ -5,7 +5,7 @@ public partial class RunData : Node
 {
     public int FinalScore {get; set;}
     public int FinalCash {get; set;}
-    public int FinalWave {get; set;}
+    public int FinalWave {get; set;} = 1;
     public int Cash = 0;
     SaveManager saveManager;
     public override void _Ready()
@@ -13,6 +13,8 @@ public partial class RunData : Node
         saveManager = GetNode<SaveManager>("/root/SaveManager");
         GameEvents.EnemyDestroyed += OnEnemyDestroyed;
         GameEvents.WaveChanged += OnWaveChanged;
+
+        GD.Print($"RunData current wave: {FinalWave}"); 
     }
 
     public override void _ExitTree()

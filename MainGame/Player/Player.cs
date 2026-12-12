@@ -6,12 +6,17 @@ public partial class Player : CharacterBody2D
 {
     [Export] public float MoveSpeed = 300f;
     [Export] public int CurrentHealth = 3;
-
-    private float MovementDirection;
     [Export] PackedScene BulletScene;
+
+    public float MovementDirection { get; private set; }
+
+    private PlayerStateMachine StateMachine;
 
     public override void _Ready()
     {
+        StateMachine = GetNode<PlayerStateMachine>("StateMachine");
+        StateMachine.Initialize(this);
+
         InputReader inputReader = GetNode<InputReader>("/root/InputReader");
 
         inputReader.MoveInput += OnMoveInput;
@@ -20,7 +25,7 @@ public partial class Player : CharacterBody2D
 
     public override void _ExitTree()
     {
-        InputReader inputReader = GetNode<InputReader>("/root/InputReader");
+        InputReader inputReader = GetNodeOrNull<InputReader>("/root/InputReader");
 
         if (inputReader != null)
         {
@@ -29,51 +34,83 @@ public partial class Player : CharacterBody2D
         }
     }
 
-    public async Task TakeDamage(int damage)
-    {
-        await AnimateDamageTaken();
-        GameEvents.OnPlayerDamaged();
-
-        if (CurrentHealth > 0)
-        {
-            CurrentHealth -= damage;
-        }
-
-        if (CurrentHealth <= 0)
-        {
-            GameEvents.OnPlayerDied();
-        }
-    }
-
     private void OnMoveInput(float direction)
     {
+        if (StateMachine.IsDead)
+        {
+            return;
+        }
+
         MovementDirection = direction;
     }
 
     private void OnShoot()
     {
+        if (StateMachine.IsDead)
+        {
+            return;
+        }
+
         Bullet bullet = BulletScene.Instantiate<Bullet>();
-        GameEvents.OnPlayerShot();
 
         GetTree().CurrentScene.AddChild(bullet);
         bullet.GlobalPosition = GlobalPosition;
+
+        GameEvents.OnPlayerShot();
     }
 
-    public override void _PhysicsProcess(double delta)
+    public void ApplyMovement(float direction)
     {
-        Velocity = new Vector2(MovementDirection * MoveSpeed, 0);
+        Velocity = new Vector2(direction * MoveSpeed, 0);
 
         MoveAndSlide();
     }
 
+    public void SetMovementDirection(float direction)
+    {
+        MovementDirection = direction;
+    }
+
+    public async Task TakeDamage(int damage)
+    {
+        if (StateMachine.IsDead || damage <= 0)
+        {
+            return;
+        }
+
+        CurrentHealth -= damage;
+
+        GameEvents.OnPlayerDamaged();
+
+        if (CurrentHealth <= 0)
+        {
+            CurrentHealth = 0;
+
+            StateMachine.ChangeState(StateMachine.Dead);
+
+            GameEvents.OnPlayerDied();
+        }
+
+        await AnimateDamageTaken();
+    }
 
     private async Task AnimateDamageTaken()
     {
-        var PlayerPoly = GetNode<Polygon2D>("Polygon2D");
-        var DefaultColor = PlayerPoly.Color;
+        var playerPoly = GetNode<Polygon2D>("Polygon2D");
+        var defaultColor = playerPoly.Color;
 
-        PlayerPoly.Color = Colors.Red;
+        playerPoly.Color = Colors.Red;
+
         await ToSignal(GetTree().CreateTimer(0.1), "timeout");
-        PlayerPoly.Color = DefaultColor;
+
+        if (IsInstanceValid(playerPoly))
+        {
+            playerPoly.Color = defaultColor;
+        }
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        StateMachine.PhysicsUpdate(delta);
     }
 }

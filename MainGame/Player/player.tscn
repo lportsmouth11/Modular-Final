@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://h6w0wjgc0uc1" path="res://MainGame/Player/Player.cs" id="1_kknt0"]
 [ext_resource type="PackedScene" uid="uid://bmp5b0qvume0o" path="res://MainGame/Bullet/bullet.tscn" id="2_wjel1"]
+[ext_resource type="Script" uid="uid://dkhmbyovi7s44" path="res://MainGame/Player/StateMachine/PlayerStateMachine.cs" id="3_8w34w"]
+[ext_resource type="Script" uid="uid://b3rqau0lrcqne" path="res://MainGame/Player/StateMachine/IdleState.cs" id="4_rwdmn"]
+[ext_resource type="Script" uid="uid://bcq4e8qxhral7" path="res://MainGame/Player/StateMachine/MovingState.cs" id="5_fulcv"]
+[ext_resource type="Script" uid="uid://ciu3l2xglx5ks" path="res://MainGame/Player/StateMachine/DeadState.cs" id="6_rwdmn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dy066"]
 size = Vector2(30, 40)
@@ -18,3 +22,15 @@ uv = PackedVector2Array(-608.01575, 39.87906, 92.295166, 42.237, 89.03052, -140.
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=895272240]
 position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_dy066")
+
+[node name="StateMachine" type="Node" parent="." unique_id=923401096]
+script = ExtResource("3_8w34w")
+
+[node name="IdleState" type="Node" parent="StateMachine" unique_id=1388225501]
+script = ExtResource("4_rwdmn")
+
+[node name="MovingState" type="Node" parent="StateMachine" unique_id=1812970208]
+script = ExtResource("5_fulcv")
+
+[node name="DeadState" type="Node" parent="StateMachine" unique_id=1849412721]
+script = ExtResource("6_rwdmn")

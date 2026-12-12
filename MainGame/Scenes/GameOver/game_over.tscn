@@ -35,7 +35,7 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.8, 0, 0, 1)
 
-[node name="GameOver" type="Control" unique_id=711560329 node_paths=PackedStringArray("ScoreLabel", "CashLabel", "ShopButton")]
+[node name="GameOver" type="Control" unique_id=711560329 node_paths=PackedStringArray("WaveLabel", "ScoreLabel", "CashLabel", "ShopButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,6 +43,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_iu3bt")
+WaveLabel = NodePath("MarginContainer/VBoxContainer2/VBoxContainer/Wave")
 ScoreLabel = NodePath("MarginContainer/VBoxContainer2/VBoxContainer/Score")
 CashLabel = NodePath("MarginContainer/VBoxContainer2/VBoxContainer/Cash")
 ShopButton = NodePath("MarginContainer/VBoxContainer2/VBoxContainer/Button")
@@ -114,5 +115,6 @@ text = "Go To Shop"
 
 [node name="ButtonEffectsModule" type="Node" parent="MarginContainer/VBoxContainer2/VBoxContainer/Button" unique_id=1808499308]
 script = ExtResource("2_t2pee")
+EaseType = 2
 TransType = 5
 metadata/_custom_type_script = "uid://kua5tjai7ogv"

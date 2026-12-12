@@ -12,6 +12,8 @@ public static class GameEvents
     public static event Action PlayerDamaged;
     public static event Action ButtonClicked;
     public static event Action<int, int, int> UpdateUI;
+    public static event Action<int, int, int, int, float, float> UpdateStatsPanel;
+    public static event Action ResetData;
 
     public static void OnEnemyDestroyed(int currency, int score)
     {
@@ -57,5 +59,15 @@ public static class GameEvents
     public static void OnUpdateUI(int _number1, int _number2, int _number3)
     {
         UpdateUI?.Invoke(_number1, _number2, _number3);
+    }
+
+    public static void OnUpdateStatsPanel(int score, int wave, int defeatedEnemies, int cash, float scoreMulti, float cashMulti)
+    {
+        UpdateStatsPanel?.Invoke(score, wave, defeatedEnemies, cash, scoreMulti, cashMulti);
+    }
+
+    public static void OnResetData()
+    {
+        ResetData?.Invoke();
     }
 }

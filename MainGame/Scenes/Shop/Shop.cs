@@ -64,7 +64,7 @@ public partial class Shop : Control
         GameEvents.OnButtonClicked();
         if (runData.AttemptTransaction(saveManager.Data.CashUpgradeCost))
         {
-            saveManager.Data.CashMultiplier += 2;
+            saveManager.Data.CashMultiplier += 0.15f;
             runData.Cash -= saveManager.Data.CashUpgradeCost;
             saveManager.Data.CashUpgradeCost *= 2;
             saveManager.SaveGame();
@@ -82,7 +82,7 @@ public partial class Shop : Control
         GameEvents.OnButtonClicked();
         if (runData.AttemptTransaction(saveManager.Data.ScoreUpgradeCost))
         {
-            saveManager.Data.ScoreMultiplier += 2;
+            saveManager.Data.ScoreMultiplier += 0.15f;
             runData.Cash -= saveManager.Data.ScoreUpgradeCost;
             saveManager.Data.ScoreUpgradeCost *= 2;
             saveManager.SaveGame();
